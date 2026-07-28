@@ -1,0 +1,312 @@
+.methodology {
+  width: min(1480px, calc(100% - 40px));
+  margin: 0 auto 60px;
+  padding: clamp(70px, 8vw, 112px) clamp(30px, 7vw, 104px);
+  border: 1px solid rgba(45, 45, 117, 0.08);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(34, 36, 41, 0.07);
+}
+
+.methodology__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.methodology__heading {
+  max-width: 900px;
+}
+
+.methodology__heading > p {
+  margin: 0 0 12px;
+  color: #373996;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.methodology__heading h2 {
+  margin: 0;
+  color: #2d2d75;
+  font-size: clamp(29px, 3.2vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.methodology__heading > span {
+  display: block;
+  max-width: 780px;
+  margin-top: 18px;
+  color: #6b6b6b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.phases {
+  display: grid;
+  margin-top: 48px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.phase-card {
+  --phase-color: #332f7f;
+  --phase-soft: rgba(51, 47, 127, 0.09);
+  overflow: hidden;
+  border: 1px solid rgba(55, 57, 150, 0.15);
+  border-radius: 14px;
+  background: #fbfbfd;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.phase-card:nth-child(2) {
+  --phase-color: #345896;
+  --phase-soft: rgba(52, 88, 150, 0.09);
+}
+
+.phase-card:nth-child(3) {
+  --phase-color: #236b80;
+  --phase-soft: rgba(35, 107, 128, 0.09);
+}
+
+.phase-card:nth-child(4) {
+  --phase-color: #17664f;
+  --phase-soft: rgba(23, 102, 79, 0.09);
+}
+
+.phase-card.is-open {
+  border-color: rgba(45, 45, 117, 0.38);
+  box-shadow: 0 16px 38px rgba(45, 45, 117, 0.11);
+  transform: translateY(-4px);
+}
+
+.phase-card__trigger {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 138px;
+  padding: 22px;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(145deg, var(--phase-color), color-mix(in srgb, var(--phase-color) 84%, #111));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.phase-card__phase {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.phase-card__trigger strong {
+  max-width: 210px;
+  margin-top: auto;
+  padding-top: 28px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.phase-card__icon {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.phase-card__icon svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  transition: transform 240ms ease;
+}
+
+.phase-card__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  border-top: 1px solid transparent;
+  background: linear-gradient(180deg, var(--phase-soft), #fff 72%);
+  transition: grid-template-rows 280ms ease, border-color 280ms ease;
+}
+
+.phase-card__details ol {
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  list-style: none;
+  transition: padding 280ms ease;
+}
+
+.phase-card__details ol > li {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(55, 57, 150, 0.1);
+}
+
+.phase-card__details ol > li:last-child {
+  border-bottom: 0;
+}
+
+.phase-card__details ol > li > span {
+  color: var(--phase-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.phase-card__details ul {
+  display: grid;
+  margin: 6px 0 0;
+  padding: 0;
+  gap: 6px;
+  list-style: none;
+}
+
+.phase-card__details ul li {
+  position: relative;
+  padding-left: 11px;
+  color: #6b6b6b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.phase-card__details ul li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--phase-color);
+  content: '·';
+  font-weight: 900;
+}
+
+.phase-card.is-open .phase-card__details {
+  grid-template-rows: 1fr;
+  border-top-color: rgba(55, 57, 150, 0.12);
+}
+
+.phase-card.is-open .phase-card__details ol {
+  padding: 7px 20px 14px;
+}
+
+.phase-card.is-open .phase-card__icon svg {
+  transform: rotate(180deg);
+}
+
+.methodology__stats {
+  display: grid;
+  margin-top: 42px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.methodology-stat {
+  min-height: 150px;
+  padding: 28px;
+  border: 1px solid rgba(55, 57, 150, 0.14);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(55, 57, 150, 0.08), transparent 62%),
+    #fbfbfd;
+  box-shadow: 0 14px 32px rgba(45, 45, 117, 0.06);
+}
+
+.methodology-stat strong {
+  display: block;
+  color: #2d2d75;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.methodology-stat p {
+  max-width: 220px;
+  margin: 14px 0 0;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phase-card:hover {
+    border-color: rgba(45, 45, 117, 0.38);
+    box-shadow: 0 16px 38px rgba(45, 45, 117, 0.11);
+    transform: translateY(-4px);
+  }
+
+  .phase-card:hover .phase-card__details {
+    grid-template-rows: 1fr;
+    border-top-color: rgba(55, 57, 150, 0.12);
+  }
+
+  .phase-card:hover .phase-card__details ol {
+    padding: 7px 20px 14px;
+  }
+
+  .phase-card:hover .phase-card__icon svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .methodology {
+    width: calc(100% - 28px);
+    margin-bottom: 28px;
+    padding: 58px 22px;
+    border-radius: 18px;
+  }
+
+  .methodology__heading > span {
+    font-size: 14px;
+  }
+
+  .phases {
+    margin-top: 34px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .phase-card__trigger {
+    min-height: 104px;
+    padding: 18px;
+  }
+
+  .phase-card__trigger strong {
+    padding-top: 18px;
+    font-size: 16px;
+  }
+
+  .methodology__stats {
+    margin-top: 32px;
+    grid-template-columns: 1fr;
+  }
+
+  .methodology-stat {
+    min-height: auto;
+    padding: 24px;
+  }
+}

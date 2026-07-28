@@ -1,0 +1,148 @@
+.site-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-y: auto;
+  padding: 24px;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(82, 85, 190, 0.24), transparent 32%),
+    radial-gradient(circle at 84% 88%, rgba(45, 45, 117, 0.2), transparent 30%),
+    #eeeef8;
+}
+
+.site-gate__card {
+  width: min(470px, 100%);
+  padding: 36px;
+  border: 1px solid rgba(45, 45, 117, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 24px 70px rgba(34, 36, 41, 0.14);
+}
+
+.site-gate__logo {
+  display: block;
+  width: 178px;
+  height: auto;
+}
+
+.site-gate__heading {
+  margin-top: 34px;
+}
+
+.site-gate__heading p {
+  margin: 0 0 10px;
+  color: #373996;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.site-gate__heading h1 {
+  margin: 0;
+  color: #2d2d75;
+  font-size: clamp(34px, 8vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.site-gate__heading span {
+  display: block;
+  margin-top: 16px;
+  color: #676873;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.site-gate__form {
+  display: grid;
+  margin-top: 28px;
+  gap: 17px;
+}
+
+.site-gate__form label {
+  display: grid;
+  gap: 8px;
+}
+
+.site-gate__form label span {
+  color: #222429;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.site-gate__form input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #dddded;
+  border-radius: 11px;
+  color: #222429;
+  background: #fbfbfd;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-gate__form input:focus {
+  border-color: #373996;
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(55, 57, 150, 0.09);
+}
+
+.site-gate__form button {
+  min-height: 52px;
+  margin-top: 5px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #373996, #2d2d75);
+  box-shadow: 0 12px 26px rgba(55, 57, 150, 0.24);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.site-gate__form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.site-gate__message {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #9f2a2a;
+  background: rgba(159, 42, 42, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.site-gate__checking {
+  color: #2d2d75;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+@media (max-width: 480px) {
+  .site-gate {
+    padding: 14px;
+  }
+
+  .site-gate__card {
+    padding: 28px 21px;
+    border-radius: 18px;
+  }
+
+  .site-gate__heading {
+    margin-top: 28px;
+  }
+}
