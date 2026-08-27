@@ -181,7 +181,6 @@ function Methodology({ language }) {
         <div className="phases">
           {text.phases.map((phase, index) => {
             const isOpen = openPhase === index
-            const phaseNumber = String(index + 1).padStart(2, '0')
 
             return (
               <article
@@ -195,9 +194,6 @@ function Methodology({ language }) {
                   aria-label={`${text.detailsLabel}: ${phase.title}`}
                   onClick={() => togglePhase(index)}
                 >
-                  <span className="phase-card__phase">
-                    {text.phase} {phaseNumber}
-                  </span>
                   <strong>{phase.title}</strong>
                   <span className="phase-card__icon" aria-hidden="true">
                     <svg viewBox="0 0 20 20">
@@ -235,6 +231,7 @@ function Methodology({ language }) {
             </article>
           ))}
         </div>
+
       </div>
     </section>
   )

@@ -1,5 +1,4 @@
 import heroImage from '../assets/hero-optimized.jpg'
-import logo from '../assets/winnING SOLUTIONA.png'
 import './Hero.css'
 
 const translations = {
@@ -36,10 +35,10 @@ function Hero({ language, onNavigate }) {
       <div className="hero__content">
         <img
           className="hero__logo"
-          src={logo}
+          src="/winning-solutions.svg?v=3"
           alt="WINNing solutions logo"
-          width="558"
-          height="251"
+          width="312"
+          height="92"
           decoding="async"
         />
         <h1 className="hero__slogan">{text.slogan}</h1>

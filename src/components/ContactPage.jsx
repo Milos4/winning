@@ -5,9 +5,9 @@ import "./ContactPage.css";
 
 const translations = {
   sr: {
-    title: "Razgovarajmo o vašim potrebama",
+    title: "Kontakt",
     intro:
-      "Tu smo da odgovorimo na pitanja i pomognemo vam da pronađete pravo rešenje za zapošljavanje.",
+      "Tu smo da odgovorimo na pitanja i pomognemo vam da pronađete pravo poslovno rešenje.",
     infoTitle: "Kontakt podaci",
     infoText:
       "Javite nam se direktno ili pošaljite poruku kroz formu. Odgovorićemo vam u najkraćem roku.",
@@ -22,16 +22,17 @@ const translations = {
     formEyebrow: "Pošaljite upit",
     formTitle: "Kako vam možemo pomoći?",
     formText:
-      "Popunite formu i napišite nam da li tražite posao, radnika ili poslovno savetovanje.",
+      "Popunite formu, izaberite uslugu i napišite nam više detalja o svom upitu.",
     name: "Ime i prezime",
     company: "Naziv kompanije",
     formPhone: "Telefon",
     formEmail: "E-mail adresa",
     subject: "Šta vam je potrebno?",
     subjectPlaceholder: "Izaberite opciju",
-    worker: "Tražim radnika",
-    job: "Tražim posao",
-    cooperation: "Poslovna saradnja",
+    agency: "Agencija za zapošljavanje",
+    engineering: "Inženjering",
+    interior: "Dizajn enterijera",
+    consulting: "Konsalting",
     other: "Ostalo",
     message: "Poruka",
     messagePlaceholder: "Napišite nam više detalja...",
@@ -43,9 +44,9 @@ const translations = {
     error: "Poruka trenutno nije poslana. Pokušajte ponovo.",
   },
   en: {
-    title: "Let’s talk about your needs",
+    title: "Contact",
     intro:
-      "We are here to answer your questions and help you find the right recruitment solution.",
+      "We are here to answer your questions and help you find the right business solution.",
     infoTitle: "Contact details",
     infoText:
       "Contact us directly or send a message through the form. We will reply as soon as possible.",
@@ -60,16 +61,17 @@ const translations = {
     formEyebrow: "Send an inquiry",
     formTitle: "How can we help?",
     formText:
-      "Complete the form and tell us whether you are looking for a job, an employee or business consulting.",
+      "Complete the form, select a service and tell us more about your inquiry.",
     name: "Full name",
     company: "Company name",
     formPhone: "Phone",
     formEmail: "Email address",
     subject: "What do you need?",
     subjectPlaceholder: "Choose an option",
-    worker: "I am looking for an employee",
-    job: "I am looking for a job",
-    cooperation: "Business cooperation",
+    agency: "Employment agency",
+    engineering: "Engineering",
+    interior: "Interior design",
+    consulting: "Consulting",
     other: "Other",
     message: "Message",
     messagePlaceholder: "Tell us more details...",
@@ -185,9 +187,14 @@ function ContactPage({ language }) {
                 <article className="contact-info__item" key={item.label}>
                   <span className="contact-info__icon">{item.icon}</span>
                   <div>
-                    <p>{item.label}</p>
                     {item.href ? (
-                      <a href={item.href}>{item.value}</a>
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+                      >
+                        {item.value}
+                      </a>
                     ) : (
                       <strong>{item.value}</strong>
                     )}
@@ -242,9 +249,10 @@ function ContactPage({ language }) {
               <option value="" disabled>
                 {text.subjectPlaceholder}
               </option>
-              <option value="worker">{text.worker}</option>
-              <option value="job">{text.job}</option>
-              <option value="cooperation">{text.cooperation}</option>
+              <option value="agency">{text.agency}</option>
+              <option value="engineering">{text.engineering}</option>
+              <option value="interior">{text.interior}</option>
+              <option value="consulting">{text.consulting}</option>
               <option value="other">{text.other}</option>
             </select>
           </label>

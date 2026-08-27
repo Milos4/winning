@@ -13,12 +13,9 @@ const translations = {
     goalLabel: "Naš cilj",
     goal: "Naš cilj je da budemo prvi izbor u kreiranju rešenja koja donose dugoročan uspeh poslodavcima i radnicima.",
     teamLabel: "Naš tim",
-    teamTitle: "Ljudi iza WINN-ing solutions",
-    teamIntro:
-      "Tim okuplja iskustvo iz tehničkih, organizacionih i operativnih oblasti, kako bi svako rešenje bilo praktično, primenjivo i dugoročno održivo.",
     team: [
       {
-        name: "Radislav Beatović, dipl. inž. maš., IWE",
+        name: "Radislav Beatović, mast. inž. maš., IWE",
         role: "Direktor",
       },
       {
@@ -51,12 +48,9 @@ const translations = {
     goalLabel: "Our goal",
     goal: "Our goal is to be the first choice in creating solutions that bring long-term success to employers and workers.",
     teamLabel: "Our team",
-    teamTitle: "The people behind WINN-ing solutions",
-    teamIntro:
-      "Our team brings together technical, organizational and operational experience so every solution is practical, applicable and sustainable.",
     team: [
       {
-        name: "Radislav Beatović, BSc Mech. Eng., IWE",
+        name: "Radislav Beatović, MSc Mech. Eng., IWE",
         role: "Director",
       },
       {
@@ -108,8 +102,6 @@ function AboutPage({ language }) {
       <section className="about-team">
         <header className="about-team__heading">
           <p>{text.teamLabel}</p>
-          <h2>{text.teamTitle}</h2>
-          <span>{text.teamIntro}</span>
         </header>
 
         <div className="team-grid">

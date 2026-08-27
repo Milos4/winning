@@ -1,0 +1,54 @@
+.company-intro {
+  width: min(1480px, calc(100% - 40px));
+  margin: 0 auto 28px;
+  padding: clamp(58px, 7vw, 92px) clamp(30px, 7vw, 104px);
+  border: 1px solid rgba(45, 45, 117, 0.08);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(34, 36, 41, 0.07);
+}
+
+.company-intro__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.company-intro p {
+  margin: 0;
+  color: #555862;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.85;
+}
+
+.company-intro p + p {
+  margin-top: 24px;
+}
+
+.company-intro h2 {
+  margin: 32px 0 12px;
+  color: #2d2d75;
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.company-intro h2:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .company-intro {
+    width: calc(100% - 28px);
+    padding: 48px 24px;
+    border-radius: 18px;
+  }
+
+  .company-intro p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .company-intro h2 {
+    margin-top: 28px;
+  }
+}

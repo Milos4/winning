@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './BusinessApproach.css'
 
 const translations = {
@@ -12,34 +11,6 @@ const translations = {
     ],
     statement:
       'Verujemo da uspešno zapošljavanje nije jednokratna transakcija, već početak dugoročnog odnosa između klijenta, radnika i agencije koja stoji iza tog procesa.',
-    valuesTitle: 'Naše vrijednosti',
-    openLabel: 'Prikaži detalje',
-    values: [
-      {
-        number: '01',
-        title: 'Standardizovan postupak',
-        description:
-          'Svaki klijent prolazi kroz jasno definisan proces, od analize potreba do izbora i uključivanja kandidata.',
-      },
-      {
-        number: '02',
-        title: 'Visoki kriterijumi',
-        description:
-          'Kandidate procjenjujemo prema iskustvu, znanju, motivaciji i stvarnim zahtjevima radnog mjesta.',
-      },
-      {
-        number: '03',
-        title: 'Transparentnost i zakonitost',
-        description:
-          'Klijentima i kandidatima pružamo jasne informacije, realna očekivanja i zakonit proces u svakoj fazi.',
-      },
-      {
-        number: '04',
-        title: 'Briga o svim stranama',
-        description:
-          'Gradimo odnos u kojem su jednako važne potrebe kompanije, sigurnost kandidata i kvalitet saradnje.',
-      },
-    ],
   },
   en: {
     title: 'Our approach to business',
@@ -51,44 +22,11 @@ const translations = {
     ],
     statement:
       'We believe successful recruitment is not a one-time transaction, but the beginning of a long-term relationship between the client, employee and agency.',
-    valuesTitle: 'Our values',
-    openLabel: 'Show details',
-    values: [
-      {
-        number: '01',
-        title: 'Standardized process',
-        description:
-          'Every client follows a clearly defined process, from assessing needs to selecting and onboarding candidates.',
-      },
-      {
-        number: '02',
-        title: 'High standards',
-        description:
-          'We assess candidates based on experience, knowledge, motivation and the real requirements of each role.',
-      },
-      {
-        number: '03',
-        title: 'Transparency and compliance',
-        description:
-          'We provide clients and candidates with clear information, realistic expectations and a lawful process at every stage.',
-      },
-      {
-        number: '04',
-        title: 'Care for every party',
-        description:
-          'We build relationships where company needs, candidate security and the quality of cooperation matter equally.',
-      },
-    ],
   },
 }
 
 function BusinessApproach({ language }) {
-  const [openValue, setOpenValue] = useState(null)
   const text = translations[language]
-
-  const toggleValue = (index) => {
-    setOpenValue((current) => (current === index ? null : index))
-  }
 
   return (
     <section className="approach">
@@ -111,43 +49,6 @@ function BusinessApproach({ language }) {
           {text.statement}
         </blockquote>
 
-        <div className="values">
-          <div className="values__heading">
-            <p>{text.valuesTitle}</p>
-            <span />
-          </div>
-
-          <div className="values__grid">
-            {text.values.map((value, index) => {
-              const isOpen = openValue === index
-
-              return (
-                <article
-                  className={`value-card ${isOpen ? 'is-open' : ''}`}
-                  key={value.number}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-label={`${text.openLabel}: ${value.title}`}
-                    onClick={() => toggleValue(index)}
-                  >
-                    <span className="value-card__number">{value.number}</span>
-                    <span className="value-card__title">{value.title}</span>
-                    <span className="value-card__arrow" aria-hidden="true">
-                      <svg viewBox="0 0 20 20">
-                        <path d="m5 8 5 5 5-5" />
-                      </svg>
-                    </span>
-                  </button>
-                  <div className="value-card__details">
-                    <p>{value.description}</p>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </div>
       </div>
     </section>
   )

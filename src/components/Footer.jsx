@@ -3,9 +3,8 @@ import './Footer.css'
 
 const translations = {
   sr: {
-    description:
-      'Pouzdano povezujemo kompanije sa pravim ljudima kroz jasan, zakonit i odgovoran proces zapošljavanja.',
     navigation: 'Navigacija',
+    followUs: 'Pratite nas',
     contactTitle: 'Kontakt informacije',
     home: 'Početna',
     about: 'O nama',
@@ -20,9 +19,8 @@ const translations = {
     backToTop: 'Nazad na vrh',
   },
   en: {
-    description:
-      'We reliably connect companies with the right people through a clear, lawful and responsible recruitment process.',
     navigation: 'Navigation',
+    followUs: 'Follow us',
     contactTitle: 'Contact information',
     home: 'Home',
     about: 'About us',
@@ -66,10 +64,9 @@ function Footer({ language, onNavigate }) {
                 decoding="async"
               />
             </a>
-            <p>{text.description}</p>
           </div>
 
-          <div className="footer__column">
+          <div className="footer__column footer__navigation">
             <h2>{text.navigation}</h2>
             <a
               href="/pocetna"
@@ -97,6 +94,22 @@ function Footer({ language, onNavigate }) {
             </a>
           </div>
 
+          <div className="footer__column footer__follow">
+            <h2>{text.followUs}</h2>
+            <div className="footer__social-links">
+              <a
+                href="https://rs.linkedin.com/company/winn-ing-solutions-novi-sad"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.4 8.2H3.3V18h3.1V8.2ZM4.8 3.3A1.8 1.8 0 1 0 4.8 7a1.8 1.8 0 0 0 0-3.7ZM18 11.7c0-2.9-1.5-4.2-3.6-4.2-1.7 0-2.4.9-2.8 1.5v-.8H8.5V18h3.1v-4.9c0-1.3.2-2.6 1.9-2.6 1.6 0 1.7 1.5 1.7 2.7V18h3.1l-.3-6.3Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
           <div className="footer__column footer__contact">
             <h2>{text.contactTitle}</h2>
             <div className="footer__contact-item">
@@ -107,7 +120,6 @@ function Footer({ language, onNavigate }) {
                 </svg>
               </span>
               <div>
-                <span>{text.fixedPhone}</span>
                 <a href="tel:+381212234359">+381 21 2234359</a>
               </div>
             </div>
@@ -119,7 +131,6 @@ function Footer({ language, onNavigate }) {
                 </svg>
               </span>
               <div>
-                <span>{text.phone}</span>
                 <a href="tel:+381658264900">+381 65 826 4900</a>
               </div>
             </div>
@@ -131,7 +142,6 @@ function Footer({ language, onNavigate }) {
                 </svg>
               </span>
               <div>
-                <span>{text.email}</span>
                 <a href="mailto:office@winningsolutions.rs">
                   office@winningsolutions.rs
                 </a>
@@ -145,19 +155,11 @@ function Footer({ language, onNavigate }) {
                 </svg>
               </span>
               <div>
-                <span>{text.address}</span>
                 <p>{text.addressValue}</p>
               </div>
             </div>
           </div>
 
-          <iframe
-            className="footer__map"
-            title="WINNing solutions mapa"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Radni%C4%8Dka%2019%20Novi%20Sad&output=embed"
-          />
         </div>
 
         <div className="footer__bottom">

@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Methodology from './Methodology'
+import BusinessApproach from './BusinessApproach'
+import ServiceGallery from './ServiceGallery'
 import './ServicesPage.css'
 import egyptFlag from '../assets/about/Flag_of_Egypt-64x43.png'
 import ghanaFlag from '../assets/about/Flag_of_Ghana-64x43.png'
@@ -48,9 +50,8 @@ const translations = {
         description:
           'WINN-ing solutions je agencija za zapošljavanje licencirana od strane Ministarstva za rad, zapošljavanje, boračka i socijalna pitanja Republike Srbije.',
         paragraphs: [
-          'Poslujemo uz jednaku brigu o potrebama poslodavaca i dostojanstvenom tretmanu i dobrobiti svakog kandidata.',
           {
-            text: 'Primenjujemo standardizovan, transparentan i zakonit postupak selekcije i zapošljavanja stranih radnika — uz jednaku brigu o potrebama klijenata i dobrobiti radnika.',
+            text: 'Primenjujemo standardizovan, transparentan i zakonit postupak selekcije i zapošljavanja stranih radnika.',
             strong: true,
           },
           'Jasno definisane procedure obezbeđuju pravnu sigurnost poslodavcima i transparentan proces zapošljavanja za sve učesnike.',
@@ -112,7 +113,7 @@ const translations = {
         id: 'engineering',
         label: 'Inženjering',
         short: 'Tehnička podrška, dokumentacija i stručna koordinacija.',
-        title: 'Inženjering usluge',
+        title: 'Inženjering',
         description:
           'Inženjering usluge koje pružamo zasnivaju se na stručnosti, iskustvu i primeni važećih tehničkih propisa i standarda.',
         paragraphs: [
@@ -220,8 +221,7 @@ const translations = {
           'Naša HR rešenja obuhvataju podršku u planiranju kadrova, razvoju organizacije, unapređenju procesa zapošljavanja i razvoju zaposlenih, sa ciljem stvaranja stabilnog temelja za održiv rast i dugoročnu konkurentnost kompanije.',
           'Naša HR rešenja pomažu kompanijama da izgrade efikasnu organizaciju, obezbede kompetentne kadrove i razviju procese koji omogućavaju održiv rast, veću produktivnost i dugoročnu konkurentnost.',
         ],
-        focusTitle:
-          'Razvoj organizacione kulture, procesa i ljudskih resursa',
+        focusTitle: 'Tehničko i poslovno savetovanje',
         focusItems: [
           'Restrukturiranje i razvoj kompanija',
           'Razvoj organizacione strukture, poslovnih procesa i ljudskih resursa',
@@ -279,7 +279,7 @@ const translations = {
         description:
           'WINN-ing solutions is an employment agency licensed by the Ministry of Labour, Employment, Veteran and Social Affairs of the Republic of Serbia.',
         paragraphs: [
-          'We operate with equal care for employer needs and the dignified treatment and wellbeing of every candidate. We apply a standardized, transparent and lawful selection and employment process for foreign workers.',
+          'We apply a standardized, transparent and lawful selection and employment process for foreign workers.',
           'Clearly defined procedures provide legal security for employers and a transparent employment process for all participants.',
           'We connect employers with carefully selected, reliable, qualified and motivated candidates from Asia and Africa through verified partner networks.',
         ],
@@ -348,7 +348,7 @@ const translations = {
         id: 'engineering',
         label: 'Engineering',
         short: 'Technical support, documentation and expert coordination.',
-        title: 'Engineering services',
+        title: 'Engineering',
         description:
           'Our engineering services are based on expertise, experience and the application of valid technical regulations and standards.',
         paragraphs: [
@@ -491,7 +491,16 @@ const translations = {
 function ServicesPage({ language }) {
   const text = translations[language]
   const [activeCategory, setActiveCategory] = useState(text.categories[0].id)
+  const contentRef = useRef(null)
   const active = text.categories.find((category) => category.id === activeCategory)
+
+  const selectCategory = (categoryId) => {
+    setActiveCategory(categoryId)
+
+    requestAnimationFrame(() => {
+      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
 
   return (
     <main className="services-page">
@@ -509,7 +518,7 @@ function ServicesPage({ language }) {
               key={category.id}
               type="button"
               aria-pressed={activeCategory === category.id}
-              onClick={() => setActiveCategory(category.id)}
+              onClick={() => selectCategory(category.id)}
             >
               <strong>{category.label}</strong>
               <span>{category.short}</span>
@@ -518,8 +527,10 @@ function ServicesPage({ language }) {
         </div>
       </section>
 
-      <section className="services-content">
-        <div className="services-content__overview">
+      <section className="services-content" ref={contentRef}>
+        <div
+          className={`services-content__overview ${active.id === 'agency' ? 'services-content__overview--without-image' : ''}`}
+        >
           <div className="services-content__copy">
             <header className="services-content__heading">
               <h2>{active.title}</h2>
@@ -546,14 +557,16 @@ function ServicesPage({ language }) {
             {active.phases && <p className="services-phases">{active.phases}</p>}
           </div>
 
-          <figure className="services-content__visual">
-            <img
-              src={serviceImages[active.id]}
-              alt={active.title}
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
+          {active.id !== 'agency' && (
+            <figure className="services-content__visual">
+              <img
+                src={serviceImages[active.id]}
+                alt={active.title}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          )}
         </div>
 
         {active.focusItems && (
@@ -587,7 +600,6 @@ function ServicesPage({ language }) {
                     <span>{country.code}</span>
                   )}
                   <strong>{country.name}</strong>
-                  <p>{country.region}</p>
                 </article>
               ))}
             </div>
@@ -607,7 +619,9 @@ function ServicesPage({ language }) {
         )}
       </section>
 
+      {active.id === 'agency' && <BusinessApproach language={language} />}
       {active.id === 'agency' && <Methodology language={language} />}
+      {active.id === 'agency' && <ServiceGallery language={language} />}
     </main>
   )
 }

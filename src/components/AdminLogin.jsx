@@ -8,7 +8,6 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDoc,
   onSnapshot,
   orderBy,
   query,
@@ -18,11 +17,23 @@ import { auth, db } from '../firebase'
 import './AdminLogin.css'
 
 const subjectLabels = {
+  agency: 'Agencija za zapošljavanje',
+  engineering: 'Inženjering',
+  interior: 'Dizajn enterijera',
+  consulting: 'Konsalting',
   worker: 'Tražim radnika',
   job: 'Tražim posao',
   cooperation: 'Poslovna saradnja',
   other: 'Ostalo',
 }
+
+const serviceSubjectOptions = [
+  'agency',
+  'engineering',
+  'interior',
+  'consulting',
+  'other',
+]
 
 function AdminLogin() {
   const [user, setUser] = useState(null)
@@ -36,20 +47,12 @@ function AdminLogin() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser)
       setMessage('')
 
       if (!currentUser) {
         setAuthStatus('signed-out')
-        setMessages([])
-        return
-      }
-
-      const adminSnapshot = await getDoc(doc(db, 'admins', currentUser.uid))
-
-      if (!adminSnapshot.exists() || adminSnapshot.data().active === false) {
-        setAuthStatus('not-admin')
         setMessages([])
         return
       }
@@ -68,14 +71,23 @@ function AdminLogin() {
       orderBy('createdAt', 'desc'),
     )
 
-    const unsubscribeMessages = onSnapshot(messagesQuery, (snapshot) => {
-      setMessages(
-        snapshot.docs.map((messageDoc) => ({
-          id: messageDoc.id,
-          ...messageDoc.data(),
-        })),
-      )
-    })
+    const unsubscribeMessages = onSnapshot(
+      messagesQuery,
+      (snapshot) => {
+        setMessages(
+          snapshot.docs.map((messageDoc) => ({
+            id: messageDoc.id,
+            ...messageDoc.data(),
+          })),
+        )
+        setMessage('')
+      },
+      () => {
+        setMessage(
+          'Admin panel je otvoren, ali kontakt poruke nije moguće učitati. Provjerite Firestore pravila za contactMessages.',
+        )
+      },
+    )
 
     return () => unsubscribeMessages()
   }, [authStatus])
@@ -131,9 +143,7 @@ function AdminLogin() {
     }).format(timestamp.toDate())
   }
 
-  const subjectOptions = Array.from(
-    new Set(messages.map((contactMessage) => contactMessage.subject).filter(Boolean)),
-  )
+  const subjectOptions = serviceSubjectOptions
 
   const getSubjectLabel = (subject) => subjectLabels[subject] || subject || 'Bez tipa'
 
@@ -236,6 +246,11 @@ function AdminLogin() {
           </div>
 
           <div className="admin-messages">
+            {message && (
+              <p className="admin-login__message is-error" role="alert">
+                {message}
+              </p>
+            )}
             {messages.length === 0 ? (
               <p className="admin-messages__empty">Još nema poslanih poruka.</p>
             ) : filteredMessages.length === 0 ? (
@@ -254,6 +269,12 @@ function AdminLogin() {
                     </div>
                     <div className="admin-message__tools">
                       <time>{formatDate(contactMessage.createdAt)}</time>
+                      <span
+                        className="admin-message__language"
+                        title="Jezik poruke"
+                      >
+                        {contactMessage.language?.toLowerCase() || 'sr'}
+                      </span>
                       <div className="admin-message__menu">
                         <button
                           className="admin-message__menu-button"
@@ -298,10 +319,6 @@ function AdminLogin() {
                     <div>
                       <span>Tip upita</span>
                       <strong>{getSubjectLabel(contactMessage.subject)}</strong>
-                    </div>
-                    <div>
-                      <span>Jezik</span>
-                      <strong>{contactMessage.language?.toUpperCase()}</strong>
                     </div>
                   </div>
 

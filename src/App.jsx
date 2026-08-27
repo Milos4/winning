@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import BusinessApproach from './components/BusinessApproach'
+import CompanyIntro from './components/CompanyIntro'
 import Footer from './components/Footer'
 import ContactPage from './components/ContactPage'
 import AboutPage from './components/AboutPage'
@@ -10,10 +10,12 @@ import AdminLogin from './components/AdminLogin'
 import SiteGate from './components/SiteGate'
 
 const getPageFromPath = () => {
-  if (window.location.pathname === '/admin') return 'admin'
-  if (window.location.pathname === '/kontakt') return 'contact'
-  if (window.location.pathname === '/o-nama') return 'about'
-  if (window.location.pathname === '/usluge') return 'services'
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  if (path === '/admin') return 'admin'
+  if (path === '/kontakt') return 'contact'
+  if (path === '/o-nama') return 'about'
+  if (path === '/usluge') return 'services'
   return 'home'
 }
 
@@ -150,7 +152,7 @@ function App() {
             {page === 'home' && (
               <>
                 <Hero language={language} onNavigate={navigateTo} />
-                <BusinessApproach language={language} />
+                <CompanyIntro language={language} />
               </>
             )}
           </div>
