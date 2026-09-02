@@ -1,4 +1,16 @@
+import { useEffect, useRef } from 'react'
 import './CompanyIntro.css'
+import home1 from '../assets/home/1.png'
+import home2 from '../assets/home/2.png'
+import home3 from '../assets/home/3.png'
+import home4 from '../assets/home/4.png'
+import home5 from '../assets/home/5.png'
+import home6 from '../assets/home/6.png'
+import home7 from '../assets/home/7.png'
+import home8 from '../assets/home/8.png'
+import home9 from '../assets/home/9.png'
+
+const homeImages = [home1, home2, home3, home4, home5, home6, home7, home8, home9]
 
 const translations = {
   sr: {
@@ -22,17 +34,74 @@ const translations = {
 }
 
 function CompanyIntro({ language }) {
+  const sectionRef = useRef(null)
   const text = translations[language]
+  const paragraphs = [text.companyText, text.missionText, text.visionText]
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const revealItems = section.querySelectorAll('[data-reveal]')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.16, rootMargin: '0px 0px -6% 0px' },
+    )
+
+    revealItems.forEach((item) => observer.observe(item))
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <section className="company-intro">
+    <section className="company-intro" ref={sectionRef}>
       <div className="company-intro__inner">
-        <h2>{text.company}</h2>
-        <p>{text.companyText}</p>
+        <h2 className="company-intro__title" data-reveal="up">
+          {text.company}
+        </h2>
 
-        <p>{text.missionText}</p>
+        <div className="company-intro__stories">
+          {paragraphs.map((paragraph, index) => (
+            <article className="company-story" key={index}>
+              <div
+                className="company-story__image"
+                data-reveal={index % 2 === 0 ? 'left' : 'right'}
+              >
+                <img
+                  src={homeImages[index]}
+                  alt={`${text.company} ${index + 1}`}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+              <p data-reveal={index % 2 === 0 ? 'right' : 'left'}>
+                {paragraph}
+              </p>
+            </article>
+          ))}
+        </div>
 
-        <p>{text.visionText}</p>
+        <div className="company-intro__gallery">
+          {homeImages.slice(3).map((image, index) => (
+            <figure
+              className="company-gallery__item"
+              data-reveal={index % 2 === 0 ? 'left' : 'right'}
+              style={{ '--reveal-delay': `${(index % 3) * 90}ms` }}
+              key={image}
+            >
+              <img
+                src={image}
+                alt={`${text.company} ${index + 4}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )
