@@ -240,25 +240,23 @@
 
   .footer__main {
     padding-bottom: 38px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 36px 24px;
   }
 
   .footer__brand {
-    grid-column: 1 / -1;
+    grid-column: auto;
     grid-row: auto;
   }
 
-  .footer__navigation {
-    grid-column: 1;
-  }
-
-  .footer__follow {
-    grid-column: 2;
-  }
-
+  .footer__navigation,
+  .footer__follow,
   .footer__contact {
-    grid-column: 1 / -1;
+    grid-column: auto;
+  }
+
+  .footer__social-links {
+    flex-direction: row;
   }
 
 
@@ -290,6 +288,10 @@
   .footer__navigation,
   .footer__follow {
     grid-column: auto;
+  }
+
+  .footer__social-links {
+    flex-direction: row;
   }
 
   .footer__brand img {

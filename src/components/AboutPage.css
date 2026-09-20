@@ -6,7 +6,6 @@
 }
 
 .about-hero,
-.about-goal,
 .about-team {
   border: 1px solid rgba(45, 45, 117, 0.08);
   border-radius: 22px;
@@ -46,9 +45,15 @@
 
 .about-hero__copy strong {
   display: block;
-  padding-left: 22px;
-  border-left: 4px solid #373996;
-  color: #222429;
+  height: 100%;
+  padding: clamp(30px, 4vw, 46px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.18), transparent 34%),
+    linear-gradient(140deg, #373996, #2d2d75);
+  box-shadow: 0 18px 38px rgba(45, 45, 117, 0.2);
   font-size: clamp(18px, 1.6vw, 24px);
   line-height: 1.55;
 }
@@ -64,25 +69,6 @@
   color: #6b6b6b;
   font-size: 15px;
   line-height: 1.8;
-}
-
-.about-goal {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(28px, 4vw, 42px) clamp(30px, 7vw, 104px);
-  color: #fff;
-  background:
-    radial-gradient(circle at 8% 12%, rgba(55, 57, 150, 0.82), transparent 34%),
-    linear-gradient(135deg, #373996, #2d2d75);
-}
-
-.about-goal p {
-  max-width: 920px;
-  margin: 0;
-  font-size: clamp(17px, 1.7vw, 24px);
-  font-weight: 750;
-  line-height: 1.5;
-  letter-spacing: -0.025em;
 }
 
 .about-team {
@@ -145,12 +131,9 @@
     border-radius: 18px;
   }
 
-  .about-goal {
-    padding: 36px 22px;
-    border-radius: 18px;
-  }
-
   .about-hero__copy strong {
+    padding: 26px;
+    border-radius: 16px;
     font-size: 17px;
   }
 

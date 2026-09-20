@@ -52,32 +52,32 @@
 }
 
 .phase-card {
-  --phase-color: #595bad;
-  --phase-color-end: #595bad;
-  --phase-soft: rgba(89, 91, 173, 0.09);
+  --phase-color: #24255f;
+  --phase-color-end: #30327f;
+  --phase-soft: rgba(36, 37, 95, 0.14);
   overflow: hidden;
-  border: 1px solid rgba(55, 57, 150, 0.15);
+  border: 1px solid rgba(36, 37, 95, 0.25);
   border-radius: 14px;
   background: #fbfbfd;
   transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .phase-card:nth-child(2) {
-  --phase-color: #7070c4;
-  --phase-color-end: #7070c4;
-  --phase-soft: rgba(112, 112, 196, 0.09);
+  --phase-color: #30327f;
+  --phase-color-end: #43419a;
+  --phase-soft: rgba(48, 50, 127, 0.14);
 }
 
 .phase-card:nth-child(3) {
-  --phase-color: #8686d7;
-  --phase-color-end: #8686d7;
-  --phase-soft: rgba(134, 134, 215, 0.09);
+  --phase-color: #43419a;
+  --phase-color-end: #5c43ae;
+  --phase-soft: rgba(67, 65, 154, 0.14);
 }
 
 .phase-card:nth-child(4) {
-  --phase-color: #9e9eee;
-  --phase-color-end: #9e9eee;
-  --phase-soft: rgba(158, 158, 238, 0.09);
+  --phase-color: #5c43ae;
+  --phase-color-end: #7a3fbd;
+  --phase-soft: rgba(122, 63, 189, 0.14);
 }
 
 .phase-card.is-open {
@@ -98,8 +98,9 @@
   border: 0;
   color: #fff;
   background:
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.13), transparent 34%),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.2), transparent 34%),
     linear-gradient(135deg, var(--phase-color), var(--phase-color-end));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   font: inherit;
   text-align: left;
   cursor: pointer;

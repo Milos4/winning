@@ -107,6 +107,44 @@ function Footer({ language, onNavigate }) {
                   <path d="M6.4 8.2H3.3V18h3.1V8.2ZM4.8 3.3A1.8 1.8 0 1 0 4.8 7a1.8 1.8 0 0 0 0-3.7ZM18 11.7c0-2.9-1.5-4.2-3.6-4.2-1.7 0-2.4.9-2.8 1.5v-.8H8.5V18h3.1v-4.9c0-1.3.2-2.6 1.9-2.6 1.6 0 1.7 1.5 1.7 2.7V18h3.1l-.3-6.3Z" />
                 </svg>
               </a>
+              <a
+                href="https://www.instagram.com/winn.ing.solutions/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <circle cx="17.4" cy="6.7" r="1.1" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61593160931294"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.6 21v-8h2.8l.4-3.1h-3.2V8c0-.9.3-1.6 1.6-1.6H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8h3.3Z" />
+                </svg>
+              </a>
             </div>
           </div>
 

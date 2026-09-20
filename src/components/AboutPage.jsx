@@ -5,13 +5,11 @@ const translations = {
     eyebrow: "O nama",
     title: "Multidisciplinarni tim za stabilan razvoj poslovanja",
     intro:
-      "WINN-ing solutions čini multidisciplinarni tim stručnjaka posvećen razvoju vašeg poslovanja kroz konsalting, inženjering i obezbeđivanje stručnih kadrova.",
+      "WINN-ing Solutions čini multidisciplinarni tim stručnjaka koji kroz konsalting, inženjering, dizajn i profesionalne usluge posredovanja u zapošljavanju pruža integrisana rešenja prilagođena potrebama savremenog poslovanja.",
     paragraphs: [
-      "Kroz stručnost, iskustvo i fleksibilan pristup, pomažemo kompanijama da izgrade stabilne organizacije, unaprede poslovne procese i obezbede kadrove koji će podržati njihov dugoročni razvoj.",
-      "Godine iskustva u ovim oblastima naučile su nas da prava rešenja nastaju samo kada se podjednako razumeju potrebe poslodavca i potrebe radnika.",
+      "Kombinujući stručnost, dugogodišnje profesionalno iskustvo i fleksibilan pristup svakom klijentu, pomažemo kompanijama da unaprede svoje poslovne i organizacione procese, razviju i implementiraju tehnička i inženjerska rešenja, oblikuju funkcionalna i kvalitetna dizajnerska rešenja, kao i da obezbede kompetentne kadrove koji će doprineti njihovom rastu i dugoročnom razvoju.",
+      "Godine iskustva u poslovanju naučile su nas da najbolji rezultati nastaju kada se problem sagleda iz više perspektiva i kada se jednako dobro razumeju potrebe kompanija, zaposlenih i samog poslovnog procesa. Upravo na tom principu gradimo saradnju sa našim klijentima i stvaramo pobednička rešenja.",
     ],
-    goalLabel: "Naš cilj",
-    goal: "Naš cilj je da budemo prvi izbor u kreiranju rešenja koja donose dugoročan uspeh poslodavcima i radnicima.",
     teamLabel: "Naš tim",
     team: [
       {
@@ -40,13 +38,11 @@ const translations = {
     eyebrow: "About us",
     title: "A multidisciplinary team for stable business development",
     intro:
-      "WINN-ing solutions is a multidisciplinary team of experts dedicated to developing your business through consulting, engineering and the provision of qualified personnel.",
+      "WINN-ing Solutions consists of a multidisciplinary team of experts that provides integrated solutions tailored to the needs of modern business through consulting, engineering, design and professional employment mediation services.",
     paragraphs: [
-      "Through expertise, experience and a flexible approach, we help companies build stable organizations, improve business processes and secure personnel who support long-term development.",
-      "Years of experience in these areas have taught us that the right solutions are created only when the needs of employers and workers are understood equally.",
+      "By combining expertise, extensive professional experience and a flexible approach to every client, we help companies improve their business and organizational processes, develop and implement technical and engineering solutions, create functional and high-quality design solutions, and secure competent personnel who contribute to their growth and long-term development.",
+      "Years of business experience have taught us that the best results emerge when a problem is considered from multiple perspectives and when the needs of companies, employees and the business process itself are equally well understood. This is the principle on which we build relationships with our clients and create winning solutions.",
     ],
-    goalLabel: "Our goal",
-    goal: "Our goal is to be the first choice in creating solutions that bring long-term success to employers and workers.",
     teamLabel: "Our team",
     team: [
       {
@@ -54,7 +50,7 @@ const translations = {
         role: "Director",
       },
       {
-        name: "Dr Tatjana Knežević",
+        name: "Tatjana Knežević, PhD",
         role: "CEO",
       },
       {
@@ -93,10 +89,6 @@ function AboutPage({ language }) {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-      </section>
-
-      <section className="about-goal">
-        <p>{text.goal}</p>
       </section>
 
       <section className="about-team">

@@ -58,6 +58,11 @@
   line-height: 1.75;
 }
 
+.services-content__heading > span.is-strong {
+  color: #222429;
+  font-weight: 700;
+}
+
 .service-switcher {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -192,14 +197,35 @@
 .services-industries {
   max-width: 1040px;
   margin: 22px 0 0;
-  padding: 18px 20px;
-  border-left: 4px solid #373996;
-  border-radius: 0 14px 14px 0;
-  color: #222429;
-  background: #eeeef8;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.18), transparent 34%),
+    linear-gradient(135deg, #373996, #2d2d75);
+  box-shadow: 0 14px 30px rgba(45, 45, 117, 0.2);
   font-size: 15px;
-  font-weight: 750;
+  font-weight: 800;
   line-height: 1.6;
+}
+
+.services-agency-motto {
+  max-width: 1040px;
+  margin: 22px 0 0;
+  color: #373996;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.services-closing-text {
+  max-width: 1040px;
+  margin: 28px 0 0;
+  color: #555963;
+  font-size: 15px;
+  line-height: 1.78;
 }
 
 .services-slogan {
@@ -207,7 +233,7 @@
   margin: 28px 0 0;
   color: #2d2d75;
   font-size: clamp(18px, 2vw, 27px);
-  font-style: italic;
+  font-style: normal;
   font-weight: 800;
   line-height: 1.42;
   letter-spacing: -0.02em;

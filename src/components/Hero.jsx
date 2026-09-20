@@ -1,5 +1,10 @@
+import { useEffect, useState } from 'react'
 import heroImage from '../assets/hero-optimized.jpg'
+import heroImage2 from '../assets/pocetna2.jpeg'
+import heroImage3 from '../assets/pocenta3.png'
 import './Hero.css'
+
+const heroImages = [heroImage, heroImage2, heroImage3]
 
 const translations = {
   sr: {
@@ -17,20 +22,58 @@ const translations = {
 }
 
 function Hero({ language, onNavigate }) {
+  const [activeSlide, setActiveSlide] = useState(0)
   const text = translations[language]
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      setActiveSlide((current) => (current + 1) % heroImages.length)
+    }, 3000)
+
+    return () => window.clearTimeout(timeout)
+  }, [activeSlide])
 
   return (
     <main className="hero">
-      <img
-        className="hero__image"
-        src={heroImage}
-        alt={text.imageAlt}
-        width="1600"
-        height="905"
-        decoding="async"
-        fetchPriority="high"
-      />
+      <div className="hero__slides">
+        {heroImages.map((image, index) => (
+          <img
+            className={`hero__image ${activeSlide === index ? 'is-active' : ''}`}
+            src={image}
+            alt={activeSlide === index ? text.imageAlt : ''}
+            width="1600"
+            height="905"
+            decoding="async"
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            aria-hidden={activeSlide === index ? undefined : 'true'}
+            key={image}
+          />
+        ))}
+      </div>
       <div className="hero__overlay" />
+
+      <div
+        className="hero__dots"
+        role="group"
+        aria-label={language === 'sr' ? 'Izbor naslovne slike' : 'Choose hero image'}
+      >
+        {heroImages.map((image, index) => (
+          <button
+            className={activeSlide === index ? 'is-active' : ''}
+            type="button"
+            aria-label={`${language === 'sr' ? 'Prikaži sliku' : 'Show image'} ${
+              index + 1
+            }`}
+            aria-current={activeSlide === index ? 'true' : undefined}
+            onClick={() => setActiveSlide(index)}
+            key={image}
+          />
+        ))}
+      </div>
 
       <div className="hero__content">
         <img

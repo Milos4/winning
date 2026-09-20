@@ -8,6 +8,16 @@
   box-shadow: 0 24px 70px rgba(34, 36, 41, 0.07);
 }
 
+.services-content .service-gallery-section {
+  width: 100%;
+  margin-top: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .service-gallery {
   --gallery-gap: 14px;
   --gallery-item-width: calc((100cqw - 56px) * 0.2);

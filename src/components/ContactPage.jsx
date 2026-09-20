@@ -7,10 +7,10 @@ const translations = {
   sr: {
     title: "Kontakt",
     intro:
-      "Tu smo da odgovorimo na pitanja i pomognemo vam da pronađete pravo poslovno rešenje.",
+      "Tu smo da odgovorimo na vaša pitanja i pomognemo da pronađete pravo poslovno rešenje.",
     infoTitle: "Kontakt podaci",
     infoText:
-      "Javite nam se direktno ili pošaljite poruku kroz formu. Odgovorićemo vam u najkraćem roku.",
+      "Kontaktirajte nas, odgovorićemo u najkraćem roku.",
     fixedPhone: "Fiksni telefon",
     phone: "Telefon",
     email: "E-mail",
@@ -37,7 +37,7 @@ const translations = {
     message: "Poruka",
     messagePlaceholder: "Napišite nam više detalja...",
     consent:
-      "Saglasan/na sam da WINNing solutions obradi podatke iz ove forme radi odgovora na upit.",
+      "Saglasan/na sam da WINN-ing solutions obradi podatke iz ove forme radi odgovora na upit.",
     send: "Pošaljite poruku",
     sent: "Hvala! Vaša poruka je uspješno poslana.",
     sending: "Slanje...",
@@ -49,7 +49,7 @@ const translations = {
       "We are here to answer your questions and help you find the right business solution.",
     infoTitle: "Contact details",
     infoText:
-      "Contact us directly or send a message through the form. We will reply as soon as possible.",
+      "Contact us and we will respond as soon as possible.",
     fixedPhone: "Fixed phone",
     phone: "Phone",
     email: "Email",
@@ -76,7 +76,7 @@ const translations = {
     message: "Message",
     messagePlaceholder: "Tell us more details...",
     consent:
-      "I agree that WINNing solutions may process the information in this form to respond to my inquiry.",
+      "I agree that WINN-ing solutions may process the information in this form to respond to my inquiry.",
     send: "Send message",
     sent: "Thank you! Your message has been sent successfully.",
     sending: "Sending...",
@@ -173,14 +173,16 @@ function ContactPage({ language }) {
       <section className="contact-hero">
         <div className="contact-hero__heading">
           <h1>{text.title}</h1>
-          <span>{text.intro}</span>
+          <div className="contact-hero__copy">
+            <p>{text.intro}</p>
+            <p>{text.infoText}</p>
+          </div>
         </div>
 
         <div className="contact-info">
           <div>
             <div className="contact-info__intro">
               <p>{text.infoTitle}</p>
-              <h2>{text.infoText}</h2>
             </div>
             <div className="contact-info__grid">
               {contactItems.map((item) => (

@@ -32,56 +32,79 @@
 
 .approach__intro {
   display: grid;
-  margin-top: 52px;
+  margin-top: 42px;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(45px, 8vw, 120px);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 34px);
 }
 
 .approach__lead {
   margin: 0;
-  padding-left: 24px;
-  border-left: 4px solid #373996;
-  color: #222429;
+  padding: clamp(30px, 4vw, 46px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.18), transparent 34%),
+    linear-gradient(140deg, #373996, #2d2d75);
+  box-shadow: 0 18px 38px rgba(45, 45, 117, 0.2);
   font-size: clamp(18px, 1.65vw, 23px);
   font-weight: 750;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .approach__copy {
   display: grid;
-  gap: 22px;
+  padding: clamp(28px, 3.5vw, 42px);
+  border: 1px solid rgba(55, 57, 150, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(55, 57, 150, 0.08), transparent 64%),
+    #fbfbfd;
+  gap: 0;
 }
 
 .approach__copy p {
   margin: 0;
+  padding: 0 0 22px;
   color: #666975;
   font-size: 15px;
   line-height: 1.75;
 }
 
+.approach__copy p + p {
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(55, 57, 150, 0.12);
+}
+
+.approach__copy p:last-child {
+  padding-bottom: 0;
+}
+
 .approach__statement {
   position: relative;
-  margin: 58px 0 72px;
-  padding: 30px 38px 30px 76px;
+  margin: 28px 0 0;
+  padding: 32px 40px 32px 84px;
   overflow: hidden;
-  border: 0;
-  border-left: 4px solid #373996;
-  border-radius: 0 14px 14px 0;
+  border: 1px solid rgba(55, 57, 150, 0.15);
+  border-radius: 18px;
   color: #2d2d75;
   background:
-    linear-gradient(110deg, rgba(55, 57, 150, 0.1), rgba(55, 57, 150, 0.03)),
-    #fafaff;
+    radial-gradient(circle at 100% 0%, rgba(107, 67, 181, 0.12), transparent 36%),
+    linear-gradient(110deg, rgba(55, 57, 150, 0.12), rgba(55, 57, 150, 0.035)),
+    #fff;
+  box-shadow: 0 14px 34px rgba(45, 45, 117, 0.08);
   font-size: clamp(16px, 1.55vw, 21px);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.55;
 }
 
 .approach__statement > span {
   position: absolute;
-  top: 4px;
-  left: 22px;
-  color: rgba(55, 57, 150, 0.18);
+  top: 7px;
+  left: 24px;
+  color: rgba(55, 57, 150, 0.24);
   font-family: Georgia, serif;
   font-size: 80px;
   font-style: normal;
@@ -103,8 +126,14 @@
   }
 
   .approach__lead {
-    padding-left: 18px;
+    padding: 26px;
+    border-radius: 16px;
     font-size: 18px;
+  }
+
+  .approach__copy {
+    padding: 26px;
+    border-radius: 16px;
   }
 
   .approach__copy p {
@@ -112,8 +141,9 @@
   }
 
   .approach__statement {
-    margin: 40px 0 54px;
+    margin: 22px 0 0;
     padding: 26px 22px 26px 54px;
+    border-radius: 16px;
     font-size: 16px;
   }
 

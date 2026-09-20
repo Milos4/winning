@@ -10,6 +10,7 @@
   box-shadow: 0 24px 70px rgba(34, 36, 41, 0.1);
 }
 
+.hero__slides,
 .hero__image,
 .hero__overlay {
   position: absolute;
@@ -18,9 +19,20 @@
   height: 100%;
 }
 
+.hero__slides {
+  opacity: 0;
+  animation: hero-enter-right 900ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
 .hero__image {
   object-fit: cover;
   object-position: 58% center;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.hero__image.is-active {
+  opacity: 1;
 }
 
 .hero__overlay {
@@ -34,6 +46,8 @@
       transparent 67%
     ),
     linear-gradient(0deg, rgba(16, 20, 35, 0.06), transparent 35%);
+  opacity: 0;
+  animation: hero-fade-in 700ms ease 180ms forwards;
 }
 
 .hero__content {
@@ -47,6 +61,42 @@
   justify-content: center;
 }
 
+.hero__dots {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 8px 22px rgba(34, 36, 80, 0.16);
+  backdrop-filter: blur(8px);
+  gap: 5px;
+}
+
+.hero__dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(45, 45, 117, 0.3);
+  cursor: pointer;
+  transition: width 220ms ease, background 220ms ease, transform 220ms ease;
+}
+
+.hero__dots button.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background: #373996;
+}
+
+.hero__dots button:hover {
+  transform: scale(1.12);
+}
+
 .hero__logo {
   width: min(360px, calc(100% - 12px));
   height: auto;
@@ -54,6 +104,8 @@
   object-position: left center;
   margin-bottom: 28px;
   border-radius: 14px;
+  opacity: 0;
+  animation: hero-enter-left 760ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
 }
 
 .hero__slogan {
@@ -63,6 +115,8 @@
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.035em;
+  opacity: 0;
+  animation: hero-enter-left 760ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
 }
 
 .hero__button {
@@ -83,6 +137,8 @@
   font-weight: 700;
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
+  opacity: 0;
+  animation: hero-enter-left 760ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
 }
 
 .hero__button:hover {
@@ -107,6 +163,40 @@
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.025em;
+  opacity: 0;
+  animation: hero-enter-left 760ms cubic-bezier(0.22, 1, 0.36, 1) 540ms forwards;
+}
+
+@keyframes hero-enter-left {
+  from {
+    opacity: 0;
+    translate: -72px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-enter-right {
+  from {
+    opacity: 0;
+    scale: 1.02;
+    translate: 72px 0;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-fade-in {
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -132,6 +222,7 @@
     width: 58%;
     min-height: 620px;
   }
+
 }
 
 @media (max-width: 760px) {
@@ -163,6 +254,12 @@
     justify-content: flex-start;
   }
 
+  .hero__dots {
+    right: 12px;
+    top: calc(47% - 34px);
+    bottom: auto;
+  }
+
   .hero__logo {
     width: min(290px, calc(100% - 10px));
     margin-bottom: 22px;
@@ -178,5 +275,29 @@
   .hero__content {
     min-height: 790px;
     padding-top: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slides,
+  .hero__overlay,
+  .hero__logo,
+  .hero__slogan,
+  .hero__button,
+  .hero__services-line {
+    opacity: 1;
+    animation: none;
+    scale: 1;
+    translate: 0 0;
+    transform: none;
+  }
+
+  .hero__image {
+    opacity: 0;
+    transition: none;
+  }
+
+  .hero__image.is-active {
+    opacity: 1;
   }
 }

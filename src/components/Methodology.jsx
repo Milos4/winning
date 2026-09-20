@@ -3,8 +3,7 @@ import './Methodology.css'
 
 const translations = {
   sr: {
-    eyebrow: 'Naša metodologija',
-    title: 'Četiri faze do pravog radnika',
+    title: 'Kroz četiri faze do pravog radnika',
     description:
       'Od prvog razgovora o potrebama kompanije do uspešne integracije radnika u radno okruženje sve faze procesa prolazimo zajedno sa klijentom.',
     note:
@@ -62,8 +61,7 @@ const translations = {
     ],
   },
   en: {
-    eyebrow: 'Our methodology',
-    title: 'Four phases to the right employee',
+    title: 'Through four phases to the right employee',
     description:
       'From the first conversation about company needs to successful worker integration, we go through every phase of the process together with the client.',
     note:
@@ -172,7 +170,6 @@ function Methodology({ language }) {
     <section className="methodology">
       <div className="methodology__inner">
         <header className="methodology__heading">
-          <p>{text.eyebrow}</p>
           <h2>{text.title}</h2>
           <span>{text.description}</span>
           <span>{text.note}</span>
